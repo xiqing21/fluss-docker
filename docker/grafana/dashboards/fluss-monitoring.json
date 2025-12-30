@@ -1,0 +1,246 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": null,
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "content": "# Flink + Fluss 实时数仓监控\n\n## 系统概览\n- **数据源**: PostgreSQL (CDC)\n- **计算引擎**: Apache Flink 2.2.0\n- **流存储**: Apache Fluss 0.8.0\n- **结果存储**: Apache Doris\n- **监控**: Grafana\n\n## 数仓分层\n- **ODS**: 原始数据层 (CDC 接入)\n- **DWD**: 明细数据层 (Delta Join 优化)\n- **DWS**: 汇总数据层 (时间窗口聚合)\n- **ADS**: 应用数据层 (业务指标)",
+        "mode": "markdown"
+      },
+      "pluginVersion": "7.5.7",
+      "targets": [
+        {
+          "expr": "",
+          "refId": "A"
+        }
+      ],
+      "title": "系统说明",
+      "type": "text"
+    },
+    {
+      "datasource": "Prometheus",
+      "description": "Flink 作业吞吐量",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "hideFrom": {
+              "tooltip": false,
+              "viz": false,
+              "legend": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": true
+          }
+        }
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 4
+      },
+      "id": 4,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "targets": [
+        {
+          "expr": "numRecordsInPerSecond",
+          "legendFormat": "输入速率",
+          "refId": "A"
+        },
+        {
+          "expr": "numRecordsOutPerSecond",
+          "legendFormat": "输出速率",
+          "refId": "B"
+        }
+      ],
+      "title": "作业吞吐量",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "description": "Delta Join 性能指标",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        }
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 4
+      },
+      "id": 6,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "targets": [
+        {
+          "expr": "deltaJoin_leftCache_hitRate",
+          "legendFormat": "左表 Cache 命中率 (%)",
+          "refId": "A"
+        },
+        {
+          "expr": "deltaJoin_rightCache_hitRate",
+          "legendFormat": "右表 Cache 命中率 (%)",
+          "refId": "B"
+        }
+      ],
+      "title": "Delta Join Cache 命中率",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "description": "异步查询性能指标",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        }
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 12
+      },
+      "id": 8,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "targets": [
+        {
+          "expr": "aec_blocking_size",
+          "legendFormat": "BlockingBuffer 大小",
+          "refId": "A"
+        },
+        {
+          "expr": "aec_inflight_size",
+          "legendFormat": "Inflight 请求数",
+          "refId": "B"
+        }
+      ],
+      "title": "异步查询性能指标",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "description": "作业延迟",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        }
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 12
+      },
+      "id": 10,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "targets": [
+        {
+          "expr": "latency",
+          "legendFormat": "作业延迟 (ms)",
+          "refId": "A"
+        }
+      ],
+      "title": "作业延迟",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 27,
+  "style": "dark",
+  "tags": [
+    "fluss",
+    "flink",
+    "delta-join"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Flink + Fluss 实时数仓监控",
+  "uid": "fluss-monitoring",
+  "version": 0
+}
